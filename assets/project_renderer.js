@@ -273,7 +273,7 @@ render_project(
         'Bo Zheng',
     ],
     material_list = [
-        ['arXiv', 'https://arxiv.org/abs/2610.20603'],
+        ['Report', 'https://arxiv.org/abs/2610.20603'],
         ['HuggingFace', 'https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/CommerceGen-Bench'],
         ['ModelScope', 'https://modelscope.cn/datasets/TaoTianGroup/CommerceGen-Bench'],
     ],
@@ -333,7 +333,7 @@ render_project(
         'corresponding',
     ],
     material_list = [
-        ['arXiv', 'https://arxiv.org/abs/2608.20334v1'],
+        ['Report', 'https://arxiv.org/abs/2608.20334v1'],
     ],
     award_name = null,
 );
@@ -363,7 +363,7 @@ render_project(
         'corresponding',
     ],
     material_list = [
-        ['arXiv', 'https://arxiv.org/abs/2608.18076v1'],
+        ['Report', 'https://arxiv.org/abs/2608.18076v1'],
     ],
     award_name = null,
 );
@@ -396,7 +396,7 @@ render_project(
         'corresponding',
     ],
     material_list = [
-        ['arXiv', 'https://arxiv.org/abs/2608.14546v1'],
+        ['Report', 'https://arxiv.org/abs/2608.14546v1'],
         ['HuggingFace', 'https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/CPI-benchmark'],
         ['ModelScope', 'https://modelscope.cn/datasets/TaoTianGroup/CPI-benchmark'],
         ['Code', 'https://github.com/zqyzzz/CPI-benchmark'],
