@@ -259,10 +259,10 @@ render_project(
     material_list = [
         ['Paper', 'https://huggingface.co/papers/2612.13700'],
         ['Code', 'https://github.com/TaobaoTmall-AlgorithmProducts/WearAct'],
-        ['Hugging Face Weights', 'https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p'],
-        ['ModelScope Weights', 'https://modelscope.cn/models/TaoTianGroup/WearAct-480p'],
-        ['Hugging Face Benchmark', 'https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/WearAct-Bench'],
-        ['ModelScope Benchmark', 'https://modelscope.cn/datasets/TaoTianGroup/WearAct-Bench'],
+        ['HuggingFace（Weights）', 'https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p'],
+        ['ModelScope（Weights）', 'https://modelscope.cn/models/TaoTianGroup/WearAct-480p'],
+        ['HuggingFace（Bench）', 'https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/WearAct-Bench'],
+        ['ModelScope（Bench）', 'https://modelscope.cn/datasets/TaoTianGroup/WearAct-Bench'],
     ],
     award_name = null,
 );
