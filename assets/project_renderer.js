@@ -6,7 +6,7 @@ function add_download_count(link, url) {
     var isHuggingFace = parsed.hostname === 'huggingface.co';
     var isModelScope = /^(www\.)?modelscope\.cn$/.test(parsed.hostname);
     if (isHuggingFace) {
-        if (parts[0] === 'spaces' || parts[0] === 'collections') return;
+        if (parts[0] === 'papers' || parts[0] === 'spaces' || parts[0] === 'collections') return;
         var type = parts[0] === 'datasets' ? parts.shift() : 'models';
         if (parts.length !== 2) return;
         endpoint = 'https://huggingface.co/api/' + type + '/' + parts.join('/') + '?expand[]=downloadsAllTime';
@@ -24,7 +24,8 @@ function add_download_count(link, url) {
     count.title = period;
     link.appendChild(count);
     var key = 'repository-downloads:' + endpoint;
-    function show(value) {
+    function show(value, checkedAt) {
+        count.title = period + " · Last checked " + new Date(checkedAt).toLocaleString();
         count.hidden = value < 10;
         count.innerHTML = '<span class="download-count-label"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Downloads</span><span class="download-count-value">' + value.toLocaleString('en-US') + '</span>';
         count.setAttribute('aria-label', period + ': ' + value);
@@ -38,24 +39,23 @@ function add_download_count(link, url) {
         "https://modelscope.cn/api/v1/datasets/TaoTianGroup/Tstars-VTON": 1218,
         "https://modelscope.cn/api/v1/models/ZhengrongYue/PAE-Collections": 8
     };
-    if (Object.prototype.hasOwnProperty.call(fallback, endpoint)) show(fallback[endpoint]);
+    if (Object.prototype.hasOwnProperty.call(fallback, endpoint)) show(fallback[endpoint], '2026-12-15');
     var cached;
     try {
         cached = JSON.parse(localStorage.getItem(key));
         if (cached && typeof cached.value === 'number' && Number.isFinite(cached.value) && cached.value >= 0) {
-            show(cached.value);
-            if (Date.now() - cached.time < 3600000) return;
+            show(cached.value, cached.time);
         }
     } catch (e) { /* Storage may be unavailable. */ }
     var controller = new AbortController();
     var timeout = setTimeout(function() { controller.abort(); }, 8000);
-    fetch(endpoint, {signal: controller.signal}).then(function(response) {
+    fetch(endpoint, {signal: controller.signal, cache: 'no-store'}).then(function(response) {
         if (!response.ok) throw new Error('Download statistics unavailable');
         return response.json();
     }).then(function(data) {
         var value = isHuggingFace ? data.downloadsAllTime : data.Data && data.Data.Downloads;
         if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return;
-        show(value);
+        show(value, Date.now());
         try {
             localStorage.setItem(key, JSON.stringify({value: value, time: Date.now()}));
         } catch (e) { /* Rendering does not depend on storage. */ }
