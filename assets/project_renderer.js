@@ -29,6 +29,16 @@ function add_download_count(link, url) {
         count.innerHTML = '<span class="download-count-label"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Downloads</span><span class="download-count-value">' + value.toLocaleString('en-US') + '</span>';
         count.setAttribute('aria-label', period + ': ' + value);
     }
+    // Verified ModelScope totals (2026-12-15), used until live or cached data is available.
+    var fallback = {
+        "https://modelscope.cn/api/v1/models/TaoTianGroup/WearAct-480p": 162,
+        "https://modelscope.cn/api/v1/datasets/TaoTianGroup/WearAct-Bench": 1155,
+        "https://modelscope.cn/api/v1/datasets/TaoTianGroup/CommerceGen-Bench": 113,
+        "https://modelscope.cn/api/v1/datasets/TaoTianGroup/CPI-benchmark": 1874,
+        "https://modelscope.cn/api/v1/datasets/TaoTianGroup/Tstars-VTON": 1218,
+        "https://modelscope.cn/api/v1/models/ZhengrongYue/PAE-Collections": 8
+    };
+    if (Object.prototype.hasOwnProperty.call(fallback, endpoint)) show(fallback[endpoint]);
     var cached;
     try {
         cached = JSON.parse(localStorage.getItem(key));
