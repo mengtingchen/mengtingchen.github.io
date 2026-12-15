@@ -237,7 +237,7 @@ render_project(
 // Projects.
 render_project(
     project_name = 'WearAct',
-    figure_path = './assets/projects/WearAct.png',
+    figure_path = './assets/projects/WearAct.mp4',
     title_name = 'WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On',
     author_list = [
         'Mengting Chen',
@@ -259,6 +259,10 @@ render_project(
     material_list = [
         ['Paper', 'https://huggingface.co/papers/2612.13700'],
         ['Code', 'https://github.com/TaobaoTmall-AlgorithmProducts/WearAct'],
+        ['Hugging Face Weights', 'https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p'],
+        ['ModelScope Weights', 'https://modelscope.cn/models/TaoTianGroup/WearAct-480p'],
+        ['Hugging Face Benchmark', 'https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/WearAct-Bench'],
+        ['ModelScope Benchmark', 'https://modelscope.cn/datasets/TaoTianGroup/WearAct-Bench'],
     ],
     award_name = null,
 );
