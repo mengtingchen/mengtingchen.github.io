@@ -236,6 +236,34 @@ render_project(
 
 // Projects.
 render_project(
+    project_name = 'WearAct',
+    figure_path = './assets/projects/WearAct.png',
+    title_name = 'WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On',
+    author_list = [
+        'Mengting Chen',
+        'project_lead',
+        'Zuan Gao',
+        'Taihang Hu',
+        'Yefeng Shen',
+        'Xingjian Wang',
+        'Zhao Wang',
+        'Zhengtao Wu',
+        'Hao Yan',
+        'Ge Wu',
+        'Hao Sun',
+        'Tao Liu',
+        'Yaqi Cai',
+        'Wei Li',
+        'Bo Zheng',
+    ],
+    material_list = [
+        ['Paper', 'https://huggingface.co/papers/2612.13700'],
+        ['Code', 'https://github.com/TaobaoTmall-AlgorithmProducts/WearAct'],
+    ],
+    award_name = null,
+);
+
+render_project(
     project_name = 'CheckDistill',
     figure_path = './assets/projects/CheckDistill.png',
     title_name = 'CheckDistill: Adaptive Checklist Distillation for Efficient Distributional Reward Modeling in Image Editing',
