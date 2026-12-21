@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-21T02:45:07+00:00",
+  "totals": {
+    "https://modelscope.cn/api/v1/datasets/TaoTianGroup/CPI-benchmark": 1875,
+    "https://modelscope.cn/api/v1/datasets/TaoTianGroup/CommerceGen-Bench": 114,
+    "https://modelscope.cn/api/v1/datasets/TaoTianGroup/Tstars-VTON": 1220,
+    "https://modelscope.cn/api/v1/datasets/TaoTianGroup/WearAct-Bench": 1735,
+    "https://modelscope.cn/api/v1/models/TaoTianGroup/WearAct-480p": 279,
+    "https://modelscope.cn/api/v1/models/ZhengrongYue/PAE-Collections": 8
+  }
+}

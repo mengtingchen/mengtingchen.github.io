@@ -1,0 +1,21 @@
+name: Weekly ModelScope downloads
+on:
+  schedule:
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/refresh_modelscope.py
+      - name: Commit changed totals
+        run: |
+          git add assets/modelscope-downloads.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update ModelScope downloads"
+          git push origin HEAD:master
